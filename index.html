@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ZenSite Pro</title>
+<style>
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:black;color:white;overflow-x:hidden;}
+section{width:100%;min-height:100vh;display:none;opacity:0;transition:opacity .6s ease;position:absolute;top:0;left:0;padding:0;margin:0;}
+section.active{display:block;opacity:1;}
+/* VIDEO BACKGROUND */
+.bg-video{position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:-10;filter:brightness(0.4);} 
+/* NAV */
+nav{width:100%;position:fixed;top:0;left:0;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,0.4);backdrop-filter:blur(10px);z-index:20;}
+nav h1{font-size:26px;font-weight:700;color:#00faff;text-shadow:0 0 15px #00faff;}
+nav ul{display:flex;gap:25px;list-style:none;}
+nav ul li{cursor:pointer;font-size:17px;transition:.3s;}
+nav ul li:hover{color:#00faff;text-shadow:0 0 10px #00faff;}
+/* HOME */
+#home{display:flex;justify-content:center;align-items:center;text-align:center;padding-top:80px;}
+.home-box{max-width:700px;padding:40px;background:rgba(0,0,0,0.55);backdrop-filter:blur(12px);border-radius:20px;box-shadow:0 0 25px #00faff60;}
+.home-box h2{font-size:40px;margin-bottom:20px;text-shadow:0 0 15px #00faff;}
+.cont-btn{margin-top:30px;padding:15px 35px;font-size:22px;border:none;border-radius:15px;background:#00faff;color:black;font-weight:700;cursor:pointer;transition:.3s;box-shadow:0 0 20px #00faff;}
+.cont-btn:hover{transform:scale(1.1);box-shadow:0 0 35px #00faff;}
+/* PLANES */
+.planes-container{margin-top:120px;display:flex;flex-direction:column;align-items:center;gap:30px;padding-bottom:70px;}
+.plan-card{width:85%;max-width:600px;padding:30px;border-radius:20px;background:rgba(0,0,0,0.55);backdrop-filter:blur(10px);box-shadow:0 0 25px #00faff50;}
+.plan-card h3{font-size:28px;color:#00faff;margin-bottom:10px;text-shadow:0 0 10px #00faff;}
+.price{font-size:24px;margin-bottom:20px;}
+.pay-btn{padding:12px 25px;background:#00faff;border:none;border-radius:12px;font-size:20px;color:black;font-weight:600;cursor:pointer;box-shadow:0 0 15px #00faff;}
+.pay-btn:hover{transform:scale(1.07);} 
+/* RESEÑAS */
+.reviews-slider{margin-top:130px;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;padding:20px;}
+.review-card{scroll-snap-align:start;min-width:280px;padding:25px;background:rgba(0,0,0,0.55);border-radius:20px;box-shadow:0 0 20px #00faff40;}
+/* REFERIDOS */
+#ref code{padding:10px 20px;background:#00faff;color:black;border-radius:10px;font-size:22px;box-shadow:0 0 20px #00faff;display:inline-block;margin-top:20px;}
+/* RESPONSIVE */
+@media(max-width:600px){nav h1{font-size:20px;}nav ul{gap:15px;}#home h2{font-size:28px;} .plan-card{width:95%;}}
+</style>
+</head>
+<body>
+<video class="bg-video" autoplay muted loop>
+<source src="https://cdn.coverr.co/videos/coverr-hands-typing-on-laptop-1116/1080p.mp4" type="video/mp4">
+</video>
+<nav>
+<h1>ZenSite Pro</h1>
+<ul>
+<li onclick="showPage('home')">Inicio</li>
+<li onclick="showPage('planes')">Planes</li>
+<li onclick="showPage('reviews')">Reseñas</li>
+<li onclick="showPage('ref')">Referidos</li>
+</ul>
+</nav>
+<section id="home" class="active">
+<div class="home-box">
+<h2>Bienvenido a ZenSite Pro</h2>
+<p>Llevamos tu negocio al siguiente nivel.</p>
+<button class="cont-btn" onclick="showPage('planes')">CONTINUAR</button>
+</div>
+</section>
+<section id="planes">
+<div class="planes-container">
+<div class="plan-card"><h3>ZenHome Page</h3><p class="price">$160</p><p>Landing page profesional, rápida, moderna y optimizada.</p><button class="pay-btn" onclick="window.open('https://buy.stripe.com/fZufZa1Dk3z50OF6DOfUQ04')">Pagar</button></div>
+<div class="plan-card"><h3>ZenWeb+</h3><p class="price">$270</p><p>Página web completa con secciones, animaciones y diseño profesional.</p><button class="pay-btn" onclick="window.open('https://buy.stripe.com/7sY7sE5TAedJ9lb9Q0fUQ05')">Pagar</button></div>
+<div class="plan-card"><h3>ZenStore</h3><p class="price">$420</p><p>Tienda online funcional con catálogos, pagos y panel básico.</p><button class="pay-btn" onclick="window.open('https://buy.stripe.com/14A8wI2Ho8Tp40Rd2cfUQ06')">Pagar</button></div>
+</div>
+</section>
+<section id="reviews">
+<div class="reviews-slider">
+<div class="review-card"><h4>Juan R.</h4><p>"Me entregaron mi página en 24 horas. Durísima."</p></div>
+<div class="review-card"><h4>Melissa G.</h4><p>"La tienda quedó profesional y moderna."</p></div>
+<div class="review-card"><h4>Kevin L.</h4><p>"Me aumentaron clientes desde la primera semana. 10/10."</p></div>
+</div>
+</section>
+<section id="ref">
+<div style="margin-top:130px;text-align:center;">
+<h2>Tu código de referido</h2>
+<code>ZENSITE-REF-2025</code>
+<p>Comparte este código y gana comisiones.</p>
+</div>
+</section>
+<script>
+function showPage(id){
+ document.querySelectorAll('section').forEach(s=>{s.classList.remove('active');});
+ document.getElementById(id).classList.add('active');
+}
+</script>
+</body>
+</html>
